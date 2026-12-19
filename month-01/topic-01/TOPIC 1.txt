@@ -1,0 +1,61 @@
+Compilation steps :
+
+Step	Tool / Stage	What happens	                                                        Output	                 Flag to stop here
+1	Preprocessing	Pastes in #include <stdio.h>, expands #define macros, strips comments	Expanded C text (.i)	-E
+2	Compilation	Checks syntax/types and converts C into CPU assembly instructions	Assembly text (.s)	-S
+3	Assembly	Converts assembly text into raw binary machine code	                Object file (.o)	-c
+4	Linking	        Connects your .o file with external libraries (like printf inside libc)	Runnable binary (hello)	(none)
+
+
+
+
+# Stage 1: stop after preprocessing
+gcc -E hello.c -o hello.i
+
+# Stage 2: stop after compiling to assembly
+gcc -S hello.i -o hello.s
+
+# Stage 3: stop after assembling to machine code
+gcc -c hello.s -o hello.o
+
+# Stage 4: link into the final executable and run it
+gcc hello.o -o hello
+
+./hello
+
+
+Flag,What it does,Why it matters for you
+'-std=c17,Locks the compiler to the official ISO C17 standard,"You learn portable, real C instead of GCC-specific habits."
+'-Wall -Wextra,Turns on almost all warnings,"Flags unused variables, sketchy comparisons, missing returns, and bad printf formats."
+'-Werror,Treats every warning as a compile error,Stops you from ignoring warnings and forces clean code from Day 1 (Carmack's rule in your plan).
+'-pedantic,Rejects non-standard extensions,Keeps you strictly inside the chosen C standard—that's why it caught [[maybe_unused]] under C17.
+'-g,Embeds debug symbols (line numbers & variable names),Lets gdb and crash reports show your exact .c line instead of raw addresses.
+"'-fsanitize=address,undefined",Adds runtime detectors (ASan + UBSan),"Catches out-of-bounds reads, memory leaks, use-after-free, signed overflow, and null-pointer bugs immediately when the program runs—instead of silently corrupting data."
+'-o main,Names the output executable main,Replaces GCC's default a.out name.
+
+
+
+VOID IN C PROGRAMMING
+
+void means "no value" or "no specific type".
+
+1. void function:
+   void greet() { printf("Hello"); }
+   → Function returns nothing.
+
+2. void parameter:
+   int add(void) { return 10; }
+   → Function accepts no arguments.
+
+3. void pointer:
+   int a = 10;
+   void *ptr = &a;
+   → Can store addresses of different object types.
+
+REMEMBER:
+int   → Integer
+float → Decimal
+char  → Character
+void  → No value/type specified
+
+NOTE: void does NOT mean zero (0).
