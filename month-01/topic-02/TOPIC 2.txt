@@ -31,3 +31,18 @@ Typically:
 1 byte = 8 bits
 A bit can hold either 0 or 1.
 For example, a 4-byte integer occupies 32 bits on a system with 8-bit bytes.
+
+#include <stdio.h>
+
+int main(void)
+{
+    int a = 10;
+    char b = 'A';
+    double c = 12.5;
+
+    printf("%zu\n", sizeof(a));
+    printf("%zu\n", sizeof(b));
+    printf("%zu\n", sizeof(c));
+
+    return 0;
+}
