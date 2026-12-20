@@ -1,0 +1,33 @@
+1. Why types exist
+
+RAM is just one long strip of raw bits (0s and 1s). A C type tells the compiler two things:
+
+How many bytes to reserve (1 byte = 8 bits).
+How to decode those bits (whole number, negative number, decimal, or character).
+
+2. Core types (typical sizes on your 64-bit Ubuntu machine)
+
+Type	Typical bytes	What it stores	                        printf specifier
+char	1	        Single byte / ASCII character	        %c (or %d as number)
+short	2	        Small whole number	                %hd
+int	4	        Default whole number (~±2.1 billion)	%d
+long	8 (4 on Windows!)Larger whole number	                %ld
+long long	8	Very large whole number	                %lld
+float	4	        Decimal (~6–7 digits precision)	        %f
+double	8	        Decimal (~15–17 digits precision)	%f
+size_t	8	        Unsigned size/count (returned by sizeof)%zu
+
+Key C quirk: The C standard doesn't lock exact byte sizes for int or long—only minimum ranges (sizeof(char) is always 1). That's why long is 8 bytes on 64-bit Linux and 4 bytes on 64-bit Windows. When exact width matters (like protocols or embedded/ESP32 registers), C provides <stdint.h> (uint8_t, int16_t, int32_t, uint32_t).
+
+3. Signed vs. unsigned
+Signed (the default for int, short, long): splits the bit patterns between negative and positive (e.g., 1 byte: -128 to 127).
+Unsigned: no negatives, so all bit patterns go to 0 and up (e.g., 1 byte: 0 to 255).
+
+4. sizeof
+sizeof(type) (or sizeof(variable)) returns the size in bytes as size_t, computed at compile time for normal types. Because it's size_t, always print it with %zu.
+
+Typically:
+
+1 byte = 8 bits
+A bit can hold either 0 or 1.
+For example, a 4-byte integer occupies 32 bits on a system with 8-bit bytes.
