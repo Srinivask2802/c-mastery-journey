@@ -1,27 +1,22 @@
 #include<stdio.h>
+#include<limits.h>
+#include<stdint.h>
 
 int main(void){
-    char a = 'A';
-    int b = 10;
-    long int c =1000;
-    long long int d = 10000000;
-    float e = 3.14;
-    double f = 3.1456789215;
-    size_t g = 10000000;
-    unsigned int h = 100000;
-    signed int i = -100;
-    short int j = 1;
-    printf("char : %c %zu\n",a,sizeof(a));
-    printf("int : %d %zu\n",b,sizeof(b));
-    printf( "long int : %ld %zu\n",c,sizeof(c));
-    printf("long long int : %lld %zu\n",d,sizeof(d));
-    printf("float : %f %zu\n",e,sizeof(e));
-    printf("double : %lf %zu\n",f,sizeof(f));
-    printf("size_t : %zu %zu\n",g,sizeof(g));
-    printf("unsigned int : %u %zu\n",h,sizeof(h));
-    printf("signed int : %d %zu\n",i,sizeof(i));
-    printf("short int : %hd %zu\n",j,sizeof(j));
-
+    printf("BYTES   BITS  MIN VALUES   MAX VALUES\n");
+    printf("-----------------------------------------\n");
+    printf("signed char : %zu %zu %d %d\n",sizeof(char),sizeof(signed char)*8,SCHAR_MIN,SCHAR_MAX);
+    printf("unsigned char : %zu %zu %u %u\n",sizeof(char),sizeof(unsigned char)*8,0,UCHAR_MAX);
+    printf("signed int : %zu %zu %d %d\n",sizeof(int),sizeof(signed int)*8,INT_MIN,INT_MAX);
+    printf("unsigned int : %zu %zu %u %u\n",sizeof(int),sizeof(unsigned int)*8,0,UINT_MAX);
+    printf("short int : %zu %zu %hd %hd\n",sizeof(short int),sizeof(short int)*8,SHRT_MIN,SHRT_MAX);
+    printf("long int : %zu %zu %ld %ld\n",sizeof(long int),sizeof(long int)*8,LONG_MIN,LONG_MAX);
+    printf("long long int : %zu %zu %ld %ld\n",sizeof(long long int),sizeof(long long int)*8,LONG_MIN,LONG_MAX);
+    printf("int64_t : %zu %zu\n",sizeof(int64_t),sizeof(int64_t)*8);
+    printf("uint64_t : %zu %zu\n",sizeof(uint64_t),sizeof(uint64_t)*8);
+    printf("float : %zu %zu\n",sizeof(float),sizeof(float)*8);
+    printf("double : %zu %zu\n",sizeof(double),sizeof(double)*8);
     return 0;
+
 
 }
