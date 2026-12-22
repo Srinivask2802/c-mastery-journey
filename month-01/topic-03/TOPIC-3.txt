@@ -1,0 +1,29 @@
+1. Arithmetic (+  -  *  /  %)
+
+Integer division drops the decimal (it truncates toward zero, not rounds): 7 / 2 is 3, not 3.5. To get a decimal result, at least one side must be floating-point (7.0 / 2 or (double)7 / 2).
+Modulo (%) gives the remainder after integer division. It works only on integers (not float/double), and in C the result's sign matches the left operand (-7 % 2 == -1).
+Division or modulo by zero is Undefined Behavior (and UBSan will catch it loudly).
+
+2. Compound assignment & ++ / --
+
+x += 5 is shorthand for x = x + 5 (same for -=, *=, /=, %=).
+Pre-increment (++i): adds 1 first, then evaluates to the new value.
+Post-increment (i++): evaluates to the old value first, then adds 1.
+
+Danger zone: Never modify the same variable twice in one expression (like i = i++ or printf("%d %d\n", i, i++)). That's Undefined Behavior—order of evaluation isn't guaranteed.
+
+3. Relational & Logical (==  !=  <  <=  >  >=  and  &&  ||  !)
+
+In C, 0 is false and any non-zero value is true. Comparisons themselves always produce 1 (true) or 0 (false) as an int.
+Classic beginner bug: = assigns a value; == compares two values.
+
+Short-circuiting:
+A && B: if A is false (0), C never evaluates B.
+A || B: if A is true (non-zero), C never evaluates B.
+(That's how C safely writes guards like d != 0 && (10 / d > 1) without dividing by zero.)
+
+4. Precedence
+
+*  /  % happen before +  -. Comparisons happen before &&, which happens before ||. Rule: don't rely on memorizing tricky precedence—add parentheses () whenever an expression could confuse a human reader.
+
+(Note: Bitwise operators & | ^ ~ << >> get their own 3-day deep dive in Month 6, Topic 27—skip them today.)
